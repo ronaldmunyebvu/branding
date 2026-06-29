@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>About Us | Tyler Branding — The Story Behind the Vision</title>
+    <!-- Google Fonts & Smooth Base -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05070A;
+            color: #F1F5F9;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            min-width: 1200px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #11141C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C084FC;
+            border-radius: 12px;
+        }
+
+        /* --- Navigation (consistent with main site) - FIXED WIDTH LAYOUT --- */
+        .glass-nav {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1200px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(16px);
+            background: rgba(5, 7, 10, 0.7);
+            border-radius: 80px;
+            padding: 10px 32px;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px;
+            transition: transform 0.2s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+        .logo-img:hover {
+            transform: scale(1.02);
+        }
+
+        .brand-name {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #D8B4FE, #A855F7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links a {
+            color: #E0E7FF;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            letter-spacing: -0.2px;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #C084FC;
+            text-shadow: 0 0 6px rgba(192,132,252,0.5);
+        }
+
+        /* --- HERO SECTION - FIXED DIMENSIONS --- */
+        .about-hero {
+            position: relative;
+            width: 1200px;
+            margin: 0 auto;
+            height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 32px;
+            margin-top: 100px;
+        }
+
+        .slideshow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.4s cubic-bezier(0.23, 0.86, 0.34, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .about-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 32px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 20;
+            max-width: 880px;
+            padding: 0 24px;
+            animation: fadeUp 0.9s ease-out;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(36px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FFFFFF, #D8B4FE, #A855F7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #E2E8F0;
+            opacity: 0.9;
+        }
+
+        /* --- MAIN CONTENT - FIXED WIDTH --- */
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        /* Story Section - FIXED LAYOUT (NO FLEX-WRAP) */
+        .story-grid {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+            flex-wrap: nowrap;
+        }
+        .story-text {
+            flex: 1;
+            width: 50%;
+        }
+        .story-text h2 {
+            font-size: 2.4rem;
+            margin-bottom: 24px;
+            background: linear-gradient(120deg, #F0F3FA, #C084FC);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .story-text p {
+            color: #A8B3CF;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        .story-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .stat {
+            text-align: left;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #C084FC;
+        }
+        .stat-label {
+            color: #94A3B8;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .story-image {
+            flex: 1;
+            width: 50%;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+            border: 1px solid rgba(192,132,252,0.3);
+        }
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .story-image:hover img {
+            transform: scale(1.02);
+        }
+        .placeholder-img {
+            background: linear-gradient(135deg, #2A2440, #1B132E);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C084FC;
+            font-size: 1.2rem;
+        }
+
+        /* Values Section - FIXED GRID */
+        .values {
+            text-align: center;
+            margin: 80px 0;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(120deg, #F0F3FA, #C084FC);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section-sub {
+            color: #94A3B8;
+            width: 680px;
+            margin: 0 auto 56px auto;
+            font-size: 1.1rem;
+        }
+        .values-grid {
+            display: flex;
+            gap: 36px;
+            justify-content: center;
+            flex-wrap: nowrap;
+        }
+        .value-card {
+            background: rgba(18, 22, 32, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 36px 28px;
+            width: 280px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(192,132,252,0.2);
+        }
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: #C084FC;
+            background: rgba(26, 30, 44, 0.8);
+        }
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .value-card p {
+            color: #A8B3CF;
+            line-height: 1.5;
+        }
+
+        /* Team Section - FIXED GRID */
+        .team {
+            margin-top: 80px;
+            text-align: center;
+        }
+        .team-grid {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: nowrap;
+        }
+        .team-member {
+            background: rgba(12, 15, 24, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 28px 24px;
+            width: 260px;
+            transition: all 0.3s;
+            border: 1px solid rgba(192,132,252,0.2);
+            text-align: center;
+        }
+        .team-member:hover {
+            transform: translateY(-8px);
+            border-color: #C084FC;
+            box-shadow: 0 20px 30px -12px rgba(192,132,252,0.2);
+        }
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #2A2440, #1B132E);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 2px solid #C084FC;
+        }
+        .team-member h3 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+        .member-role {
+            color: #C084FC;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+        .member-bio {
+            color: #A8B3CF;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0E1120, #080A12);
+            border-radius: 48px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 80px 0 40px;
+            border: 1px solid rgba(192,132,252,0.2);
+        }
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .btn-glow {
+            display: inline-block;
+            background: linear-gradient(105deg, #B87BFA, #9333EA);
+            padding: 14px 42px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.25s;
+            box-shadow: 0 10px 24px rgba(147, 51, 234, 0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 24px;
+        }
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(105deg, #C68EFF, #A855F7);
+            box-shadow: 0 18px 32px rgba(192,132,252,0.6);
+        }
+
+        footer {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 48px 0 36px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6B7A9A;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .slide-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            z-index: 25;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .slide-dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(240, 240, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .slide-dot.active-dot {
+            background: #C084FC;
+            width: 24px;
+            border-radius: 10px;
+        }
+
+        /* NO MEDIA QUERIES - LAYOUT REMAINS IDENTICAL ON ALL DEVICES */
+        /* Horizontal scrollbar will appear on smaller screens to maintain layout */
+    </style>
+</head>
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo-area">
+            <img class="logo-img" src="logo1.jpg" alt="Tyler Branding Logo" onerror="this.onerror=null; this.src='https://placehold.co/200x200?text=TYLER&bg=2D2A3E&color=C084FC';">
+            <span class="brand-name">TYLER BRANDING</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#" class="active">About us</a>
+            <a href="services.html">Services</a>
+            <a href="contactus.html">Contact us</a>
+        </div>
+    </nav>
+
+    <!-- About Hero with slideshow -->
+    <section class="about-hero">
+        <div class="slideshow-container" id="aboutSlideshow">
+            <div class="slide active" style="background-image: url('slides.jpg');"></div>
+            <div class="slide" style="background-image: url('logo1.jpg');"></div>
+            <div class="slide" style="background-image: url('logo1.jpg');"></div>
+        </div>
+        <div class="slide-controls" id="aboutDots"></div>
+        <div class="hero-content">
+            <h1>We don't just build brands.<br>We forge legacies.</h1>
+            <div class="hero-tagline">Creators, strategists, dreamers — united by purpose.</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Story Section -->
+        <div class="story-grid">
+            <div class="story-text">
+                <h2>Our story — born from passion, driven by excellence.</h2>
+                <p>Founded in 2018, Tyler Branding emerged from a simple belief: branding is not just about logos or color palettes — it's about the visceral connection between people and purpose. What started as a two-person studio in a tiny loft has grown into a collective of visionary designers, strategists, and storytellers.</p>
+                <p>Today, we partner with bold entrepreneurs, innovative startups, and established brands ready to redefine their narrative. Every project is a journey — one where we dive deep into your essence, your audience, and your aspirations. We blend art, psychology, and data to create brand ecosystems that resonate, endure, and inspire action.</p>
+                <div class="story-stats">
+                    <div class="stat">
+                        <div class="stat-number">120+</div>
+                        <div class="stat-label">Brands transformed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Industry awards</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Client retention</div>
+                    </div>
+                </div>
+            </div>
+            <div class="story-image">
+                <div class="placeholder-img">
+                    <span>✨ Creative studio atmosphere ✨</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="values">
+            <h2 class="section-title">Our core values</h2>
+            <p class="section-sub">The principles that guide every brand story we craft.</p>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Authenticity</h3>
+                    <p>We uncover the genuine soul of your brand — no templates, no shortcuts.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⚡</div>
+                    <h3>Courageous Creativity</h3>
+                    <p>We push boundaries, challenge norms, and create work that stops the scroll.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Radical Partnership</h3>
+                    <p>Your success is our obsession. We're in the trenches with you, always.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <h3>Impact First</h3>
+                    <p>Brands that don't just look good — they change behavior and build communities.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meet the Team -->
+        <div class="team">
+            <h2 class="section-title">The minds behind the magic</h2>
+            <p class="section-sub">A multidisciplinary team obsessed with your brand's evolution.</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🎨</div>
+                    <h3>Stewart Chishiri</h3>
+                    <div class="member-role">Founder & Creative Director</div>
+                    <p class="member-bio">15+ years shaping iconic identities for global lifestyle brands. Visionary with a heart for purpose-driven work.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">📊</div>
+                    <h3>Stewart Chishiri</h3>
+                    <div class="member-role">Head of Strategy</div>
+                    <p class="member-bio">Brand architect & positioning expert. Former consultant at top agencies, now crafting narratives that convert.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">✨</div>
+                    <h3>Stewart Chishiri</h3>
+                    <div class="member-role">Lead Designer</div>
+                    <p class="member-bio">Visual storyteller who blends minimalism with emotion. Her work has been featured in Awwwards and Behance.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">🚀</div>
+                    <h3>Stewart Chishiri</h3>
+                    <div class="member-role">Brand Experience Dir.</div>
+                    <p class="member-bio">Customer journey specialist. Ensures every touchpoint feels intentional, cohesive, and magnetic.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h3>Ready to write your brand's next chapter?</h3>
+            <p style="color: #A8B3CF; max-width: 500px; margin: 16px auto 0;">Let's create something unforgettable — together.</p>
+            <a href="#" class="btn-glow">Start your journey →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 TYLERMAN BRANDING — Identity Architects. All visions elevated.</p>
+        <p style="margin-top: 12px;">✦ where artistry meets intention ✦</p>
+    </footer>
+
+    <script>
+        (function() {
+            // Slideshow for About page
+            const slides = document.querySelectorAll('#aboutSlideshow .slide');
+            const dotsContainer = document.getElementById('aboutDots');
+            let currentIdx = 0;
+            let interval;
+            const INTERVAL_TIME = 5000;
+
+            function buildDots() {
+                if (!dotsContainer) return;
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < slides.length; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('slide-dot');
+                    if (i === currentIdx) dot.classList.add('active-dot');
+                    dot.addEventListener('click', (function(index) {
+                        return function() { goToSlide(index); };
+                    })(i));
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function updateDots() {
+                const dots = document.querySelectorAll('#aboutDots .slide-dot');
+                dots.forEach((dot, idx) => {
+                    if (idx === currentIdx) dot.classList.add('active-dot');
+                    else dot.classList.remove('active-dot');
+                });
+            }
+
+            function goToSlide(index) {
+                if (index < 0) index = 0;
+                if (index >= slides.length) index = 0;
+                slides.forEach(slide => slide.classList.remove('active'));
+                currentIdx = index;
+                slides[currentIdx].classList.add('active');
+                updateDots();
+                resetInterval();
+            }
+
+            function nextSlide() {
+                let next = currentIdx + 1;
+                if (next >= slides.length) next = 0;
+                goToSlide(next);
+            }
+
+            function resetInterval() {
+                if (interval) clearInterval(interval);
+                interval = setInterval(nextSlide, INTERVAL_TIME);
+            }
+
+            if (slides.length) {
+                buildDots();
+                resetInterval();
+            }
+
+            const hero = document.querySelector('.about-hero');
+            if (hero) {
+                hero.addEventListener('mouseenter', () => { if (interval) clearInterval(interval); });
+                hero.addEventListener('mouseleave', () => { resetInterval(); });
+            }
+
+            // fallback for missing images
+            const allSlides = document.querySelectorAll('#aboutSlideshow .slide');
+            allSlides.forEach((slide, idx) => {
+                const bg = slide.style.backgroundImage;
+                if (bg && bg !== 'none') {
+                    const match = bg.match(/url\(["']?(.*?)["']?\)/);
+                    if (match && match[1]) {
+                        const img = new Image();
+                        img.onerror = () => {
+                            if (!slide.dataset.fallback) {
+                                slide.dataset.fallback = "true";
+                                slide.style.backgroundImage = "linear-gradient(125deg, #2A2040, #1B132E, #241C3A)";
+                            }
+                        };
+                        img.src = match[1];
+                    }
+                }
+            });
+
+            // Ensure full coverage
+            slides.forEach(s => {
+                s.style.backgroundSize = 'cover';
+                s.style.backgroundPosition = 'center';
+            });
+        })();
+
+        // Intersection Observer for fade-in elements
+        const fadeElements = document.querySelectorAll('.story-text, .story-image, .value-card, .team-member, .cta-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Additional image placeholder enhancement
+        const placeholderDiv = document.querySelector('.placeholder-img');
+        if (placeholderDiv) {
+            placeholderDiv.style.background = "linear-gradient(135deg, #2A2440, #1B132E)";
+            placeholderDiv.style.height = "100%";
+            placeholderDiv.style.minHeight = "350px";
+            placeholderDiv.style.borderRadius = "32px";
+            placeholderDiv.innerHTML = '<span style="background: rgba(0,0,0,0.4); padding: 12px 24px; border-radius: 60px; backdrop-filter: blur(4px);">📸 Our creative studio — where ideas come alive</span>';
+        }
+    </script>
+</body>
+</html>

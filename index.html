@@ -1,0 +1,1420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tyler Branding | Business-Minded Creative Agency</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #F8F5F0;
+            color: #2C2A29;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 5%, 40px);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #1E2A2E;
+            color: #E8DFD3;
+            padding: 10px 0;
+            font-size: clamp(0.7rem, 1vw, 0.85rem);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: clamp(15px, 3vw, 30px);
+            flex-wrap: wrap;
+        }
+
+        .top-bar a {
+            color: #E8DFD3;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar a:hover {
+            color: #D4A373;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: rgba(255, 252, 248, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: clamp(12px, 2vw, 18px) 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: clamp(10px, 2vw, 20px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 1.5vw, 15px);
+        }
+
+        .logo img {
+            width: clamp(40px, 5vw, 50px);
+            height: clamp(40px, 5vw, 50px);
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid #B87333;
+            padding: 2px;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #3D5A3A;
+        }
+
+        .logo h1 span {
+            color: #B87333;
+        }
+
+        .logo p {
+            font-size: clamp(0.5rem, 0.8vw, 0.65rem);
+            letter-spacing: 3px;
+            color: #8B7A6B;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: clamp(16px, 2.5vw, 30px);
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #3D3A37;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: clamp(0.8rem, 1vw, 0.9rem);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #B87333;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #B87333;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            background: #B87333;
+            color: white !important;
+            padding: clamp(6px, 1vw, 10px) clamp(16px, 2vw, 28px);
+            border-radius: 30px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: #9A5A2A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(184, 115, 51, 0.3);
+        }
+
+        .btn-nav::after {
+            display: none !important;
+        }
+
+        /* Hero Section with SHARP & CLEAR Slideshow Background */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: clamp(60px, 10vh, 100px) 0;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+            /* NO BLUR - CRYSTAL CLEAR */
+            filter: none;
+            image-rendering: auto;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+            filter: none;
+        }
+
+        /* Subtle overlay for text readability without affecting image clarity */
+        .hero-slideshow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+        }
+
+        .hero-slideshow::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(30px, 5vw, 60px);
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content h1 span {
+            color: #D4A373;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 1.4vw, 1.2rem);
+            color: #F0E8E0;
+            margin-bottom: 30px;
+            max-width: 90%;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 163, 115, 0.25);
+            backdrop-filter: blur(8px);
+            color: #D4A373;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: clamp(0.7rem, 0.9vw, 0.75rem);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 163, 115, 0.15);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: clamp(12px, 1.5vw, 14px) clamp(28px, 4vw, 36px);
+            background: #D4A373;
+            color: #1A1A1A;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1vw, 1rem);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #C49A6B;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 163, 115, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: clamp(12px, 1.5vw, 14px) clamp(28px, 4vw, 36px);
+            background: transparent;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 1vw, 1rem);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #D4A373;
+            color: #D4A373;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: clamp(300px, 50vh, 500px);
+            background: url('slides.jpg') center/cover no-repeat;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Slide Controls */
+        .slide-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            display: flex;
+            gap: 14px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .slide-dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .slide-dot.active-dot {
+            background: #D4A373;
+            width: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(212, 163, 115, 0.3);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: clamp(30px, 5vh, 50px);
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 700;
+            color: #3D5A3A;
+        }
+
+        .section-title h2 span {
+            color: #B87333;
+        }
+
+        .section-title p {
+            color: #6B7A6F;
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            max-width: 600px;
+            margin: 12px auto 0;
+        }
+
+        /* Agency Intro */
+        .agency-intro {
+            padding: clamp(50px, 8vh, 80px) 0;
+            background: #FFFFFF;
+            border-top: 1px solid rgba(184, 115, 51, 0.1);
+            border-bottom: 1px solid rgba(184, 115, 51, 0.1);
+        }
+
+        .agency-intro .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(30px, 5vw, 60px);
+            align-items: center;
+        }
+
+        .agency-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 700;
+            color: #3D5A3A;
+        }
+
+        .agency-intro h2 span {
+            color: #B87333;
+        }
+
+        .agency-intro p {
+            color: #5A564F;
+            font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+            line-height: 1.8;
+        }
+
+        .agency-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(15px, 2vw, 30px);
+            margin-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: #B87333;
+        }
+
+        .stat-item p {
+            color: #6B7A6F;
+            font-size: clamp(0.75rem, 0.9vw, 0.85rem);
+        }
+
+        /* Work Section */
+        .work-section {
+            padding: clamp(50px, 8vh, 80px) 0;
+            background: #FDF9F3;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .work-item {
+            background: #FFFFFF;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.4s;
+            border: 1px solid rgba(184, 115, 51, 0.1);
+            cursor: pointer;
+        }
+
+        .work-item:hover {
+            transform: translateY(-8px);
+            border-color: #B87333;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .work-image {
+            width: 100%;
+            height: clamp(180px, 25vh, 220px);
+            background: url('slides.jpg') center/cover no-repeat;
+            position: relative;
+        }
+
+        .work-image2 {
+            background: url('slides1.jpg') center/cover no-repeat;
+        }
+        .work-image3 {
+            background: url('slides2.jpg') center/cover no-repeat;
+        }
+        .work-image4 {
+            background: url('impala.jpg') center/cover no-repeat;
+        }
+        .work-image5 {
+            background: url('slides.jpg') center/cover no-repeat;
+        }
+        .work-image6 {
+            background: url('slides1.jpg') center/cover no-repeat;
+        }
+
+        .work-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(184, 115, 51, 0.15);
+            color: #B87333;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: clamp(0.6rem, 0.8vw, 0.65rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .work-info {
+            padding: clamp(18px, 2vw, 24px);
+        }
+
+        .work-info h4 {
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #3D5A3A;
+        }
+
+        .work-info p {
+            color: #6B7A6F;
+            font-size: clamp(0.8rem, 0.9vw, 0.85rem);
+        }
+
+        .work-services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .work-services span {
+            background: rgba(184, 115, 51, 0.06);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: clamp(0.6rem, 0.7vw, 0.65rem);
+            color: #6B7A6F;
+        }
+
+        /* Clients Section */
+        .clients-section {
+            padding: clamp(40px, 6vh, 60px) 0;
+            background: #FFFFFF;
+            border-top: 1px solid rgba(184, 115, 51, 0.08);
+            border-bottom: 1px solid rgba(184, 115, 51, 0.08);
+        }
+
+        .clients-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(20px, 3vw, 40px) clamp(30px, 4vw, 60px);
+            margin-top: 30px;
+        }
+
+        .client-item {
+            color: #8B7A6B;
+            font-size: clamp(1rem, 1.2vw, 1.2rem);
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .client-item:hover {
+            color: #B87333;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: clamp(50px, 8vh, 80px) 0;
+            background: #FDF9F3;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .testimonial-item {
+            background: #FFFFFF;
+            padding: clamp(25px, 3vw, 35px);
+            border-radius: 16px;
+            border: 1px solid rgba(184, 115, 51, 0.08);
+            transition: 0.3s;
+        }
+
+        .testimonial-item:hover {
+            border-color: rgba(184, 115, 51, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-item .quote-icon {
+            color: #B87333;
+            font-size: 2rem;
+            opacity: 0.3;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-item p {
+            color: #3D3A37;
+            font-size: clamp(0.95rem, 1vw, 1rem);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-item .author {
+            font-weight: 600;
+            color: #3D5A3A;
+        }
+
+        .testimonial-item .role {
+            color: #8B7A6B;
+            font-size: clamp(0.8rem, 0.85vw, 0.85rem);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: clamp(50px, 8vh, 80px) 0;
+            background: #FFFFFF;
+            border-top: 1px solid rgba(184, 115, 51, 0.08);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(30px, 5vw, 60px);
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+            margin-bottom: 20px;
+            color: #3D5A3A;
+        }
+
+        .contact-info h3 span {
+            color: #B87333;
+        }
+
+        .contact-info p {
+            color: #5A564F;
+            font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #3D3A37;
+        }
+
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background: rgba(184, 115, 51, 0.1);
+            color: #B87333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-detail a {
+            color: #3D3A37;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .contact-detail a:hover {
+            color: #B87333;
+        }
+
+        .contact-form {
+            background: #FDF9F3;
+            padding: clamp(25px, 3vw, 40px);
+            border-radius: 20px;
+            border: 1px solid rgba(184, 115, 51, 0.08);
+        }
+
+        .contact-form h4 {
+            font-size: clamp(1.2rem, 1.4vw, 1.4rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #3D5A3A;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: clamp(10px, 1.2vw, 14px) clamp(14px, 1.5vw, 18px);
+            border: 1px solid rgba(184, 115, 51, 0.15);
+            border-radius: 12px;
+            font-size: clamp(0.9rem, 1vw, 1rem);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: 0.3s;
+            background: #FFFFFF;
+            color: #2C2A29;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #B87333;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.1);
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            padding: clamp(12px, 1.5vw, 14px) clamp(28px, 4vw, 40px);
+            background: #B87333;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1vw, 1rem);
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .btn-submit:hover {
+            background: #9A5A2A;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(184, 115, 51, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #1E2A2E;
+            color: #E8DFD3;
+            padding: clamp(30px, 5vh, 50px) 0 clamp(15px, 2vh, 25px);
+            margin-top: 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(25px, 4vw, 40px);
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: #D4A373;
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+            margin-bottom: 16px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #B0A89E;
+            font-size: clamp(0.8rem, 0.9vw, 0.9rem);
+            line-height: 1.8;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #D4A373;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-social a {
+            width: clamp(36px, 4vw, 40px);
+            height: clamp(36px, 4vw, 40px);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #B0A89E;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+        }
+
+        .footer-social a:hover {
+            background: #D4A373;
+            color: #1E2A2E;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: #888;
+            font-size: clamp(0.7rem, 0.8vw, 0.8rem);
+        }
+
+        /* WhatsApp Button - Flickering */
+        .whatsapp-float {
+            position: fixed;
+            bottom: clamp(16px, 3vh, 30px);
+            right: clamp(16px, 3vw, 30px);
+            z-index: 9999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: flicker 1.2s infinite ease-in-out;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: scale(1);
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            }
+            25% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 6px 14px rgba(37, 211, 102, 0.6));
+            }
+            35% {
+                transform: scale(1.05);
+            }
+            45% {
+                transform: scale(1.15);
+                filter: drop-shadow(0 8px 20px rgba(37, 211, 102, 0.8));
+            }
+            55% {
+                transform: scale(1.02);
+            }
+            65% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 6px 16px rgba(37, 211, 102, 0.6));
+            }
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            }
+        }
+
+        .whatsapp-float img {
+            width: clamp(50px, 6vw, 65px);
+            height: clamp(50px, 6vw, 65px);
+            display: block;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: 0.3s;
+            background: white;
+            padding: 0;
+            object-fit: cover;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .agency-intro .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .agency-stats {
+                justify-content: center;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .work-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo {
+                justify-content: center;
+            }
+            .top-bar .container {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .nav-menu {
+                justify-content: center;
+                gap: 14px;
+            }
+            .work-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                text-align: center;
+            }
+            .clients-grid {
+                gap: 15px 25px;
+            }
+            .client-item {
+                font-size: 0.9rem;
+            }
+            .slide-controls {
+                bottom: 15px;
+                padding: 8px 16px;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-image {
+                height: 200px;
+            }
+            .agency-stats {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .contact-form {
+                padding: 20px 16px;
+            }
+            .nav-menu {
+                gap: 10px;
+            }
+            .nav-menu a {
+                font-size: 0.75rem;
+            }
+            .btn-nav {
+                font-size: 0.75rem;
+                padding: 4px 14px;
+            }
+            .stat-item h3 {
+                font-size: 1.8rem;
+            }
+            .logo img {
+                width: 35px;
+                height: 35px;
+            }
+            .logo h1 {
+                font-size: 1.1rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .slide-dot {
+                width: 8px;
+                height: 8px;
+            }
+            .slide-dot.active-dot {
+                width: 20px;
+            }
+            .whatsapp-float img {
+                width: 50px;
+                height: 50px;
+            }
+            .whatsapp-float {
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+
+
+<!-- Navigation -->
+<nav class="main-nav">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="logo.jpg" alt="Tyler Branding Logo" onerror="this.style.display='none'">
+                <div>
+                    <h1>Tyler <span>Branding</span></h1>
+                    <p>Business-Minded Creative Agency</p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact" class="btn-nav">Let's Talk</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section with SHARP & CLEAR Slideshow Background -->
+<section class="hero">
+    <div class="hero-slideshow" id="heroSlideshow">
+        <div class="hero-slide active" style="background-image: url('zuva1.jpeg');"></div>
+        <div class="hero-slide" style="background-image: url('zuva5.jpg');"></div>
+    </div>
+    <div class="slide-controls" id="slideDots"></div>
+
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">✦ Creative Powerhouse</div>
+                <h1>A business-minded <span>agency</span></h1>
+                <p>A masterful team that executes every engagement with precision, prowess, and power. Disruption is in our DNA.</p>
+                <div class="hero-buttons">
+                    <a href="#work" class="btn-primary">View Our Work</a>
+                    <a href="#contact" class="btn-secondary">Let's Collaborate</a>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Agency Intro -->
+<section class="agency-intro" id="about">
+    <div class="container">
+        <div>
+            <h2>We are a <span>business-minded</span> agency</h2>
+            <p style="margin-top: 16px;">For over fifteen years, Tyler Branding has been delivering work that powers game-changing companies and global influencers. Our core strategic engagements in branding, platform design, campaigns, and content creation consistently drive desired outcomes and awareness.</p>
+            <div class="agency-stats">
+                <div class="stat-item">
+                    <h3>15+</h3>
+                    <p>Years of Excellence</p>
+                </div>
+                <div class="stat-item">
+                    <h3>200+</h3>
+                    <p>Projects Delivered</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Global Brands</p>
+                </div>
+            </div>
+        </div>
+        <div style="background: #FDF9F3; border-radius: 20px; padding: 40px; border: 1px solid rgba(184, 115, 51, 0.1);">
+            <p style="color: #B87333; font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 1.8rem); font-weight: 700; margin-bottom: 10px;">"Disruption is in our DNA."</p>
+            <p style="color: #5A564F;">We don't just follow trends — we set them. Every engagement is executed with precision, prowess, and power.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Work Section -->
+<section class="work-section" id="work">
+    <div class="container">
+        <div class="section-title">
+            <h2>Featured <span>Work</span></h2>
+            <p>Recent engagements that showcase our creative and strategic capabilities</p>
+        </div>
+        <div class="work-grid">
+            <div class="work-item">
+                <div class="work-image"><span class="work-tag">Branding</span></div>
+                <div class="work-info">
+                    <h4>Identity Genesis</h4>
+                    <p>Logo, color psychology & typography that resonates deeply with your audience.</p>
+                    <div class="work-services">
+                        <span>Branding</span>
+                        <span>Creative Services</span>
+                        <span>Strategy</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="work-image work-image2"><span class="work-tag">Digital</span></div>
+                <div class="work-info">
+                    <h4>Brand Universe</h4>
+                    <p>Cohesive storytelling across all touchpoints, packaging to digital presence.</p>
+                    <div class="work-services">
+                        <span>UX/UI Design</span>
+                        <span>Development</span>
+                        <span>Consulting</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="work-image work-image3"><span class="work-tag">Campaign</span></div>
+                <div class="work-info">
+                    <h4>Luxe Strategy</h4>
+                    <p>Premium positioning, brand voice & differentiation that captivates markets.</p>
+                    <div class="work-services">
+                        <span>Advertising</span>
+                        <span>Marketing</span>
+                        <span>Content</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="work-image work-image4"><span class="work-tag">Creative</span></div>
+                <div class="work-info">
+                    <h4>Visual Poetry</h4>
+                    <p>Stunning visual narratives that capture attention and communicate brand essence.</p>
+                    <div class="work-services">
+                        <span>Video Production</span>
+                        <span>Creative Direction</span>
+                        <span>Photography</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="work-image work-image5"><span class="work-tag">Strategy</span></div>
+                <div class="work-info">
+                    <h4>Market Disruption</h4>
+                    <p>Strategic campaigns that cut through the noise and position brands as industry leaders.</p>
+                    <div class="work-services">
+                        <span>Strategy</span>
+                        <span>Campaigns</span>
+                        <span>Analytics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="work-image work-image6"><span class="work-tag">Experience</span></div>
+                <div class="work-info">
+                    <h4>Immersive Experiences</h4>
+                    <p>Exhibitions and experiential marketing that create lasting impressions and brand loyalty.</p>
+                    <div class="work-services">
+                        <span>Experiential</span>
+                        <span>Production</span>
+                        <span>Creative</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clients Section -->
+<section class="clients-section" id="clients">
+    <div class="container">
+        <div class="section-title">
+            <h2>Trusted by <span>industry leaders</span></h2>
+            <p>Global brands and game-changing companies partner with us</p>
+        </div>
+        <div class="clients-grid">
+            <span class="client-item">Luxe Vanguard</span>
+            <span class="client-item">Nebula Studios</span>
+            <span class="client-item">Ascend Capital</span>
+            <span class="client-item">Artefact Lab</span>
+            <span class="client-item">Velocity Tech</span>
+            <span class="client-item">Evergreen</span>
+            <span class="client-item">Tyler Collective</span>
+            <span class="client-item">Brand Architects</span>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+    <div class="container">
+        <div class="section-title">
+            <h2>What Our <span>Clients Say</span></h2>
+            <p>Real feedback from real partnerships</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-item">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <p>"Tyler Branding brought our vision to life in ways we never imagined. Their strategic approach and creative execution exceeded every expectation."</p>
+                <div class="author">— Sarah Mitchell</div>
+                <div class="role">CMO, Nebula Studios</div>
+            </div>
+            <div class="testimonial-item">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <p>"Working with Tyler Branding felt like having a true partner who understood our vision and pushed it further. They are the definition of a creative powerhouse."</p>
+                <div class="author">— James Rodriguez</div>
+                <div class="role">VP Marketing, Ascend Capital</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Let's <span>Create</span> Something Powerful</h2>
+            <p>Ready to disrupt? Let's talk about your next big idea.</p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Let's <span>collaborate</span></h3>
+                <p>Whether you're launching a brand, reimagining an existing one, or need a campaign that cuts through the noise — we're here to bring your vision to life.</p>
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:info@tylerbranding.com">info@tylerbranding.com</a>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:+263785239252">+263 785 239 252</a>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Harare, Zimbabwe</span>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h4>Send a Message</h4>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Project Type">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Tell us about your brand..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Tyler Branding</h4>
+                <p>A business-minded creative powerhouse that executes every engagement with precision, prowess, and power.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <p><a href="#work">Work</a></p>
+                <p><a href="#services">Services</a></p>
+                <p><a href="#about">About</a></p>
+                <p><a href="#contact">Contact</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> info@tylerbranding.com</p>
+                <p><i class="fas fa-phone-alt"></i> +263 785 239 252</p>
+                <p><i class="fas fa-map-marker-alt"></i> Harare, Zimbabwe</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Tyler Branding — Business-Minded Creative Agency. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Floating Button - Flickering -->
+<a href="https://wa.me/263785239252" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+    <img src="whatsapp.png" alt="Chat on WhatsApp" onerror="this.onerror=null; this.src='https://placehold.co/65x65/25D366/FFFFFF?text=WA'">
+</a>
+
+<script>
+    // Background Slideshow (zuva1.jpeg, zuva5.jpg)
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    const dotsContainer = document.getElementById('slideDots');
+    let currentSlideIdx = 0;
+    let slideshowInterval;
+    const AUTO_INTERVAL = 5000;
+
+    function buildDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < heroSlides.length; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('slide-dot');
+            if (i === currentSlideIdx) dot.classList.add('active-dot');
+            dot.addEventListener('click', (function(idx) {
+                return function() { goToSlide(idx); };
+            })(i));
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function updateDots() {
+        document.querySelectorAll('.slide-dot').forEach((dot, idx) => {
+            idx === currentSlideIdx ? dot.classList.add('active-dot') : dot.classList.remove('active-dot');
+        });
+    }
+
+    function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= heroSlides.length) index = 0;
+        heroSlides.forEach(s => s.classList.remove('active'));
+        currentSlideIdx = index;
+        heroSlides[currentSlideIdx].classList.add('active');
+        updateDots();
+        resetTimer();
+    }
+
+    function nextSlide() {
+        goToSlide(currentSlideIdx + 1 >= heroSlides.length ? 0 : currentSlideIdx + 1);
+    }
+
+    function resetTimer() {
+        if (slideshowInterval) clearInterval(slideshowInterval);
+        slideshowInterval = setInterval(nextSlide, AUTO_INTERVAL);
+    }
+
+    // Initialize
+    if (heroSlides.length) {
+        let hasActive = false;
+        heroSlides.forEach(s => { if (s.classList.contains('active')) hasActive = true; });
+        if (!hasActive && heroSlides[0]) {
+            heroSlides[0].classList.add('active');
+            currentSlideIdx = 0;
+        } else {
+            for (let i = 0; i < heroSlides.length; i++) {
+                if (heroSlides[i].classList.contains('active')) {
+                    currentSlideIdx = i;
+                    break;
+                }
+            }
+        }
+        buildDots();
+        resetTimer();
+    }
+
+    // Pause on hover
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+        heroSection.addEventListener('mouseenter', () => clearInterval(slideshowInterval));
+        heroSection.addEventListener('mouseleave', resetTimer);
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.work-item, .testimonial-item, .stat-item, .client-item, .contact-info, .contact-form, .agency-intro .container > div, .agency-intro .container > div:last-child').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Form submission handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you for your message! We will get back to you soon.');
+        this.reset();
+    });
+
+    // WhatsApp image fallback
+    const waImg = document.querySelector('.whatsapp-float img');
+    if (waImg) {
+        waImg.addEventListener('error', function() {
+            if (!this.src.includes('placehold.co')) {
+                this.src = 'https://placehold.co/65x65/25D366/FFFFFF?text=WA';
+            }
+        });
+    }
+
+    // Logo image fallback
+    const logoImg = document.querySelector('.logo img');
+    if (logoImg) {
+        logoImg.addEventListener('error', function() {
+            this.style.display = 'none';
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Services | Tyler Branding — What We Offer</title>
+    <!-- Google Fonts & Smooth Base -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05070A;
+            color: #F1F5F9;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #11141C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C084FC;
+            border-radius: 12px;
+        }
+
+        /* --- Navigation --- */
+        .glass-nav {
+            position: fixed;
+            top: 24px;
+            left: 5%;
+            right: 5%;
+            width: 90%;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(16px);
+            background: rgba(5, 7, 10, 0.7);
+            border-radius: 80px;
+            padding: 10px 32px;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px;
+            transition: transform 0.2s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+        .logo-img:hover {
+            transform: scale(1.02);
+        }
+
+        .brand-name {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #D8B4FE, #A855F7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links a {
+            color: #E0E7FF;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            letter-spacing: -0.2px;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #C084FC;
+            text-shadow: 0 0 6px rgba(192,132,252,0.5);
+        }
+
+        /* --- Hero Section --- */
+        .services-hero {
+            position: relative;
+            width: 100%;
+            height: 55vh;
+            min-height: 450px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slideshow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.4s cubic-bezier(0.23, 0.86, 0.34, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.68);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .services-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 100%);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 20;
+            max-width: 880px;
+            padding: 0 24px;
+            animation: fadeUp 0.9s ease-out;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(36px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FFFFFF, #D8B4FE, #A855F7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #E2E8F0;
+            opacity: 0.9;
+        }
+
+        .slide-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            z-index: 25;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .slide-dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(240, 240, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .slide-dot.active-dot {
+            background: #C084FC;
+            width: 24px;
+            border-radius: 10px;
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(120deg, #F0F3FA, #C084FC);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section-sub {
+            color: #94A3B8;
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Service Categories */
+        .service-category {
+            margin-bottom: 80px;
+        }
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 36px;
+            padding-left: 16px;
+            border-left: 4px solid #C084FC;
+            color: #E2E8F0;
+        }
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+        }
+
+        /* Enhanced Service Card with animated background */
+        .service-card {
+            position: relative;
+            background: rgba(18, 22, 32, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 36px 28px;
+            width: 320px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(192, 132, 252, 0.25);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Animated background illustration inside each card */
+        .card-bg-illustration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.12;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            border-radius: 32px;
+            overflow: hidden;
+        }
+        .service-card:hover .card-bg-illustration {
+            opacity: 0.25;
+        }
+
+        .card-bg-illustration svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        .service-card p {
+            color: #C9D1E8;
+            line-height: 1.55;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .service-feature {
+            list-style: none;
+            margin-top: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .service-feature li {
+            color: #A8B3CF;
+            font-size: 0.85rem;
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .service-feature li::before {
+            content: "✦";
+            color: #C084FC;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #C084FC;
+            box-shadow: 0 28px 40px -12px rgba(192, 132, 252, 0.3);
+            background: rgba(26, 30, 44, 0.92);
+        }
+
+        /* Process Section */
+        .process {
+            margin: 80px 0;
+            text-align: center;
+        }
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin-top: 48px;
+        }
+        .step {
+            background: rgba(12, 15, 24, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 28px 24px;
+            width: 220px;
+            transition: all 0.3s;
+            border: 1px solid rgba(192,132,252,0.2);
+        }
+        .step:hover {
+            transform: translateY(-6px);
+            border-color: #C084FC;
+        }
+        .step-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #C084FC;
+            opacity: 0.7;
+        }
+        .step h4 {
+            font-size: 1.3rem;
+            margin: 12px 0 8px;
+        }
+        .step p {
+            color: #94A3B8;
+            font-size: 0.85rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0E1120, #080A12);
+            border-radius: 48px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: 80px;
+            border: 1px solid rgba(192,132,252,0.2);
+        }
+        .btn-glow {
+            display: inline-block;
+            background: linear-gradient(105deg, #B87BFA, #9333EA);
+            padding: 14px 42px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.25s;
+            box-shadow: 0 10px 24px rgba(147, 51, 234, 0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 24px;
+        }
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(105deg, #C68EFF, #A855F7);
+            box-shadow: 0 18px 32px rgba(192,132,252,0.6);
+        }
+
+        footer {
+            padding: 48px 5% 36px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6B7A9A;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        @media (max-width: 720px) {
+            .glass-nav { padding: 8px 18px; }
+            .brand-name { font-size: 1.2rem; }
+            .logo-img { width: 40px; height: 40px; }
+            .nav-links a { margin-left: 16px; font-size: 0.8rem; }
+            .service-card { width: 100%; max-width: 340px; }
+            .container { padding: 60px 5%; }
+            .step { width: 100%; max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo-area">
+            <img class="logo-img" src="logo1.jpg" alt="Tyler Branding Logo" onerror="this.onerror=null; this.src='https://placehold.co/200x200?text=TYLER&bg=2D2A3E&color=C084FC';">
+            <span class="brand-name">TYLER BRANDING</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="aboutus.html">About us</a>
+            <a href="#" class="active">Services</a>
+            <a href="contactus.html">Contact us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Slideshow -->
+    <section class="services-hero">
+        <div class="slideshow-container" id="servicesSlideshow">
+            <div class="slide active" style="background-image: url('slides.jpg');"></div>
+            <div class="slide" style="background-image: url('logo1.jpg');"></div>
+            <div class="slide" style="background-image: url('logo1.jpg');"></div>
+        </div>
+        <div class="slide-controls" id="servicesDots"></div>
+        <div class="hero-content">
+            <h1>Services that elevate.<br>Results that endure.</h1>
+            <div class="hero-tagline">Comprehensive branding solutions tailored to your unique vision.</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What we offer</h2>
+            <p class="section-sub">From strategy to execution — we provide end-to-end branding services that transform how the world sees you.</p>
+        </div>
+
+        <!-- Brand Strategy & Identity -->
+        <div class="service-category">
+            <h3 class="category-title">✦ Brand Strategy & Identity</h3>
+            <div class="services-grid">
+                <!-- Card 1: Brand Discovery -->
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#1A1C2E" rx="32"/>
+                            <circle cx="120" cy="140" r="16" fill="#C084FC" opacity="0.5"/>
+                            <rect x="108" y="156" width="24" height="40" rx="4" fill="#A855F7" opacity="0.4"/>
+                            <path d="M270 150 L290 140 L310 150 L290 160 Z" fill="#D8B4FE" opacity="0.4">
+                                <animateTransform attributeName="transform" type="rotate" from="0 290 150" to="360 290 150" dur="10s" repeatCount="indefinite"/>
+                            </path>
+                            <circle cx="280" cy="220" r="20" fill="none" stroke="#E9D5FF" stroke-width="1.5" opacity="0.5">
+                                <animate attributeName="r" values="20;24;20" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </div>
+                    <div class="service-icon">🔍</div>
+                    <h3>Brand Discovery</h3>
+                    <p>Deep-dive research & audience insights to uncover your authentic core.</p>
+                    <ul class="service-feature">
+                        <li>Market & competitor analysis</li>
+                        <li>Audience personas</li>
+                        <li>Brand positioning workshop</li>
+                    </ul>
+                </div>
+                <!-- Card 2: Visual Identity -->
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#13172B" rx="32"/>
+                            <circle cx="200" cy="150" r="30" fill="none" stroke="#C084FC" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 4">
+                                <animateTransform attributeName="transform" type="rotate" from="0 200 150" to="360 200 150" dur="8s" repeatCount="indefinite"/>
+                            </circle>
+                            <rect x="160" y="200" width="80" height="5" fill="#D8B4FE" opacity="0.4" rx="2"/>
+                            <circle cx="100" cy="220" r="8" fill="#A855F7" opacity="0.4" class="glow-dot"/>
+                        </svg>
+                    </div>
+                    <div class="service-icon">🎨</div>
+                    <h3>Visual Identity</h3>
+                    <p>Distinctive logos, color palettes & typography that speak your truth.</p>
+                    <ul class="service-feature">
+                        <li>Primary & secondary logos</li>
+                        <li>Brand color system</li>
+                        <li>Typography & graphic elements</li>
+                    </ul>
+                </div>
+                <!-- Card 3: Brand Messaging -->
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#0F1322" rx="32"/>
+                            <path d="M100 180 L160 160 L220 180 L280 160" fill="none" stroke="#E9D5FF" stroke-width="1.5" opacity="0.4">
+                                <animate attributeName="stroke-dashoffset" from="200" to="0" dur="3s" repeatCount="indefinite"/>
+                            </path>
+                            <circle cx="160" cy="210" r="5" fill="#C084FC" opacity="0.6"/>
+                            <circle cx="220" cy="210" r="5" fill="#D8B4FE" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="service-icon">📝</div>
+                    <h3>Brand Messaging</h3>
+                    <p>Voice, tone & storytelling frameworks that connect emotionally.</p>
+                    <ul class="service-feature">
+                        <li>Brand voice guidelines</li>
+                        <li>Tagline & key messaging</li>
+                        <li>Storytelling architecture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital & Creative Production -->
+        <div class="service-category">
+            <h3 class="category-title">✦ Digital & Creative Production</h3>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#1A1C2E" rx="32"/>
+                            <rect x="140" y="130" width="120" height="80" rx="8" fill="none" stroke="#C084FC" stroke-width="1.5" opacity="0.4"/>
+                            <line x1="200" y1="210" x2="200" y2="230" stroke="#D8B4FE" stroke-width="1.5" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="service-icon">💻</div>
+                    <h3>Website Design</h3>
+                    <p>Custom, responsive websites that embody your brand's digital soul.</p>
+                    <ul class="service-feature">
+                        <li>UI/UX design</li>
+                        <li>Webflow & custom dev</li>
+                        <li>SEO-optimized structure</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#13172B" rx="32"/>
+                            <path d="M150 200 L200 150 L250 200 Z" fill="none" stroke="#A855F7" stroke-width="1.5" opacity="0.4"/>
+                            <circle cx="200" cy="190" r="25" fill="none" stroke="#E9D5FF" stroke-width="1" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <div class="service-icon">📸</div>
+                    <h3>Content & Visuals</h3>
+                    <p>Photography, illustration & motion graphics that captivate.</p>
+                    <ul class="service-feature">
+                        <li>Brand photoshoots</li>
+                        <li>Custom illustrations</li>
+                        <li>Motion design</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#0F1322" rx="32"/>
+                            <circle cx="200" cy="160" r="15" fill="#D8B4FE" opacity="0.3"/>
+                            <path d="M180 160 L200 140 L220 160 L200 180 Z" fill="#C084FC" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <div class="service-icon">📦</div>
+                    <h3>Packaging Design</h3>
+                    <p>Sustainable, shelf-stopping packaging that tells your story.</p>
+                    <ul class="service-feature">
+                        <li>Structural & graphic design</li>
+                        <li>Material selection</li>
+                        <li>Prototyping</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Growth & Brand Management -->
+        <div class="service-category">
+            <h3 class="category-title">✦ Growth & Brand Management</h3>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#1A1C2E" rx="32"/>
+                            <polyline points="140,200 200,150 260,180 300,140" fill="none" stroke="#C084FC" stroke-width="2" opacity="0.5"/>
+                            <circle cx="200" cy="150" r="4" fill="#D8B4FE"/>
+                        </svg>
+                    </div>
+                    <div class="service-icon">📈</div>
+                    <h3>Brand Strategy</h3>
+                    <p>Long-term roadmaps to scale your brand with intention.</p>
+                    <ul class="service-feature">
+                        <li>Brand architecture</li>
+                        <li>Go-to-market planning</li>
+                        <li>Competitive positioning</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#13172B" rx="32"/>
+                            <rect x="170" y="140" width="20" height="60" rx="3" fill="#A855F7" opacity="0.4">
+                                <animate attributeName="height" values="60;70;60" dur="2s" repeatCount="indefinite"/>
+                            </rect>
+                            <rect x="210" y="120" width="20" height="80" rx="3" fill="#C084FC" opacity="0.5">
+                                <animate attributeName="height" values="80;90;80" dur="2.5s" repeatCount="indefinite"/>
+                            </rect>
+                        </svg>
+                    </div>
+                    <div class="service-icon">🛡️</div>
+                    <h3>Brand Guidelines</h3>
+                    <p>Comprehensive playbooks to maintain consistency across all channels.</p>
+                    <ul class="service-feature">
+                        <li>Visual identity manual</li>
+                        <li>Voice & tone guide</li>
+                        <li>Asset management</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="card-bg-illustration">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#0F1322" rx="32"/>
+                            <path d="M160 180 Q200 150 240 180" fill="none" stroke="#E9D5FF" stroke-width="1.5" opacity="0.4"/>
+                            <circle cx="200" cy="190" r="12" fill="none" stroke="#D8B4FE" stroke-width="1" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="service-icon">🤝</div>
+                    <h3>Brand Audits</h3>
+                    <p>In-depth analysis to refresh, reposition, or revitalize your brand.</p>
+                    <ul class="service-feature">
+                        <li>Competitive landscape</li>
+                        <li>Touchpoint evaluation</li>
+                        <li>Actionable recommendations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Process -->
+        <div class="process">
+            <h2 class="section-title">How we work</h2>
+            <p class="section-sub">A transparent, collaborative process that brings your vision to life.</p>
+            <div class="process-steps">
+                <div class="step"><div class="step-number">01</div><h4>Discover</h4><p>Research, interviews & brand immersion</p></div>
+                <div class="step"><div class="step-number">02</div><h4>Define</h4><p>Strategy, positioning & creative direction</p></div>
+                <div class="step"><div class="step-number">03</div><h4>Create</h4><p>Design, messaging & asset development</p></div>
+                <div class="step"><div class="step-number">04</div><h4>Launch</h4><p>Refinement, delivery & ongoing support</p></div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h3>Ready to elevate your brand?</h3>
+            <p style="color: #A8B3CF; max-width: 500px; margin: 16px auto 0;">Let's craft a brand that leaves a lasting impression.</p>
+            <a href="#" class="btn-glow">Start your project →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 TYLERMAN BRANDING — Identity Architects. All visions elevated.</p>
+        <p style="margin-top: 12px;">✦ where artistry meets intention ✦</p>
+    </footer>
+
+    <script>
+        (function() {
+            // Slideshow for Services page
+            const slides = document.querySelectorAll('#servicesSlideshow .slide');
+            const dotsContainer = document.getElementById('servicesDots');
+            let currentIdx = 0;
+            let interval;
+            const INTERVAL_TIME = 5000;
+
+            function buildDots() {
+                if (!dotsContainer) return;
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < slides.length; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('slide-dot');
+                    if (i === currentIdx) dot.classList.add('active-dot');
+                    dot.addEventListener('click', (function(index) {
+                        return function() { goToSlide(index); };
+                    })(i));
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function updateDots() {
+                const dots = document.querySelectorAll('#servicesDots .slide-dot');
+                dots.forEach((dot, idx) => {
+                    if (idx === currentIdx) dot.classList.add('active-dot');
+                    else dot.classList.remove('active-dot');
+                });
+            }
+
+            function goToSlide(index) {
+                if (index < 0) index = 0;
+                if (index >= slides.length) index = 0;
+                slides.forEach(slide => slide.classList.remove('active'));
+                currentIdx = index;
+                slides[currentIdx].classList.add('active');
+                updateDots();
+                resetInterval();
+            }
+
+            function nextSlide() {
+                let next = currentIdx + 1;
+                if (next >= slides.length) next = 0;
+                goToSlide(next);
+            }
+
+            function resetInterval() {
+                if (interval) clearInterval(interval);
+                interval = setInterval(nextSlide, INTERVAL_TIME);
+            }
+
+            if (slides.length) {
+                buildDots();
+                resetInterval();
+            }
+
+            const hero = document.querySelector('.services-hero');
+            if (hero) {
+                hero.addEventListener('mouseenter', () => { if (interval) clearInterval(interval); });
+                hero.addEventListener('mouseleave', () => { resetInterval(); });
+            }
+
+            // Fallback for missing images
+            const allSlides = document.querySelectorAll('#servicesSlideshow .slide');
+            allSlides.forEach((slide) => {
+                const bg = slide.style.backgroundImage;
+                if (bg && bg !== 'none') {
+                    const match = bg.match(/url\(["']?(.*?)["']?\)/);
+                    if (match && match[1]) {
+                        const img = new Image();
+                        img.onerror = () => {
+                            if (!slide.dataset.fallback) {
+                                slide.dataset.fallback = "true";
+                                slide.style.backgroundImage = "linear-gradient(125deg, #2A2040, #1B132E, #241C3A)";
+                            }
+                        };
+                        img.src = match[1];
+                    }
+                }
+            });
+
+            slides.forEach(s => {
+                s.style.backgroundSize = 'cover';
+                s.style.backgroundPosition = 'center';
+            });
+        })();
+
+        // Intersection Observer for fade-in elements
+        const fadeElements = document.querySelectorAll('.service-card, .step, .cta-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+```
